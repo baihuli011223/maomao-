@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生成绩错题分析系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>学生成绩错题分析系统</h1>
+            <p class="subtitle">专业的知识点掌握情况分析工具</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 信息收集表单 -->
+            <section id="input-section" class="section active">
+                <h2>错题信息收集</h2>
+                
+                <!-- 帮助信息和示例 -->
+                <div class="form-section help-section">
+                    <h3>填写指南</h3>
+                    <div class="help-content">
+                        <div class="help-item">
+                            <h4>📝 如何填写错题信息</h4>
+                            <p>请至少填写一道错题信息，包括科目、题目类型、知识点和错误原因。以下是一个填写示例：</p>
+                            <div class="example">
+                                <h5>示例：数学错题</h5>
+                                <ul>
+                                    <li>科目：数学</li>
+                                    <li>题目类型：计算题</li>
+                                    <li>知识点：一元一次方程</li>
+                                    <li>错误原因：计算过程中符号错误</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="help-item">
+                            <h4>💡 填写技巧</h4>
+                            <ul>
+                                <li>只填写必填项即可生成基本分析报告</li>
+                                <li>点击"显示更多选项"可添加更详细的信息，获得更精准的分析</li>
+                                <li>知识点可以填写课本章节或具体知识点名称</li>
+                                <li>错误原因可以从概念不清、计算错误、粗心大意等方面选择</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 基础信息 -->
+                <div class="form-section">
+                    <h3>基础信息</h3>
+                    
+                    <!-- 用户类型选择 -->
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="user-type">报告版本 <span class="required">*</span>：</label>
+                            <select id="user-type" class="form-control required">
+                                <option value="">请选择报告版本</option>
+                                <option value="parent">家长版</option>
+                                <option value="student">学生版</option>
+                                <option value="teacher">老师版</option>
+                                <option value="custom">自定义版</option>
+                            </select>
+                            <div class="error-message">请选择报告版本</div>
+                            <div class="other-input">
+                                <input type="text" class="form-control" placeholder="如：个性化报告（仅当选择自定义版时必填）" id="user-type-other">
+                                <div class="error-message">请输入自定义报告版本名称</div>
+                            </div>
+                        </div>
+
+                        <!-- 年级选择 -->
+                        <div class="form-group half">
+                            <label for="grade">年级 <span class="required">*</span>：</label>
+                            <select id="grade" class="form-control required">
+                                <option value="">请选择年级</option>
+                                <option value="grade1">一年级</option>
+                                <option value="grade2">二年级</option>
+                                <option value="grade3">三年级</option>
+                                <option value="grade4">四年级</option>
+                                <option value="grade5">五年级</option>
+                                <option value="grade6">六年级</option>
+                                <option value="grade7">七年级</option>
+                                <option value="grade8">八年级</option>
+                                <option value="grade9">九年级</option>
+                                <option value="grade10">高一</option>
+                                <option value="grade11">高二</option>
+                                <option value="grade12">高三</option>
+                            </select>
+                            <div class="error-message">请选择年级</div>
+                        </div>
+                    </div>
+
+                    <!-- 科目和教材信息 -->
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="subject">科目 <span class="required">*</span>：</label>
+                            <select id="subject" class="form-control required">
+                                <option value="">请选择科目</option>
+                                <option value="数学">数学</option>
+                                <option value="语文">语文</option>
+                                <option value="英语">英语</option>
+                                <option value="物理">物理</option>
+                                <option value="化学">化学</option>
+                                <option value="生物">生物</option>
+                                <option value="历史">历史</option>
+                                <option value="地理">地理</option>
+                                <option value="政治">政治</option>
+                            </select>
+                            <div class="error-message">请选择科目</div>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="textbook-version">教材版本：</label>
+                            <input type="text" id="textbook-version" class="form-control" placeholder="如：人教版、北师大版（选填）">
+                            <div class="error-message">请输入教材版本</div>
+                        </div>
+                    </div>
+
+                    <!-- 考试信息 -->
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="exam-type">考试类型：</label>
+                            <select id="exam-type" class="form-control">
+                                <option value="">请选择考试类型</option>
+                                <option value="单元测试">单元测试</option>
+                                <option value="月考">月考</option>
+                                <option value="期中考试">期中考试</option>
+                                <option value="期末考试">期末考试</option>
+                                <option value="模拟考试">模拟考试</option>
+                                <option value="其他">其他</option>
+                            </select>
+                            <div class="error-message">请输入考试类型</div>
+                        </div>
+
+                        <div class="form-group half">
+                            <label for="exam-date">考试日期：</label>
+                            <input type="date" id="exam-date" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- 可选信息 -->
+                    <div class="form-row optional-info" style="display: none;">
+                        <div class="form-group half">
+                            <label for="class-name">班级名称：</label>
+                            <input type="text" id="class-name" class="form-control" placeholder="如：初一(1)班">
+                            <div class="error-message">请输入班级名称</div>
+                        </div>
+                        
+                        <div class="form-group half">
+                            <label for="student-count">学生总数：</label>
+                            <input type="number" id="student-count" class="form-control" placeholder="如：45" min="1">
+                            <div class="error-message">请输入学生总数</div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="toggle-optional" class="btn btn-link" style="color: #667eea; padding: 0; margin-top: 10px;">
+                        显示更多选项 ▼
+                    </button>
+                </div>
+                
+                <!-- 高级选项（可折叠） -->
+                <div class="form-section advanced-options" style="display: none;">
+                    <h3>高级选项（可选）</h3>
+                    
+                    <!-- 试卷题目结构 -->
+                    <div class="form-section">
+                        <h4>试卷题目结构</h4>
+                        <p class="section-hint">可选择填写，用于更精准的分析</p>
+                        
+                        <div class="table-container">
+                            <table id="questions-table" class="questions-table">
+                                <thead>
+                                    <tr>
+                                        <th>题号</th>
+                                        <th>分值</th>
+                                        <th>题型</th>
+                                        <th>难度</th>
+                                        <th>知识点</th>
+                                        <th>考察能力</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="questions-body">
+                                    <tr class="question-row">
+                                        <td><input type="text" class="form-control question-number" placeholder="如：1"></td>
+                                        <td><input type="number" class="form-control question-score" placeholder="如：5" min="1"></td>
+                                        <td>
+                                            <select class="form-control question-type">
+                                                <option value="">请选择题型</option>
+                                                <option value="选择题">选择题</option>
+                                                <option value="填空题">填空题</option>
+                                                <option value="计算题">计算题</option>
+                                                <option value="解答题">解答题</option>
+                                                <option value="证明题">证明题</option>
+                                                <option value="实验题">实验题</option>
+                                                <option value="作文题">作文题</option>
+                                                <option value="其他">其他</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="form-control question-difficulty">
+                                                <option value="">请选择难度</option>
+                                                <option value="简单">简单</option>
+                                                <option value="中等">中等</option>
+                                                <option value="困难">困难</option>
+                                                <option value="压轴题">压轴题</option>
+                                            </select>
+                                        </td>
+                                        <td><input type="text" class="form-control question-knowledge" placeholder="如：一元一次方程"></td>
+                                        <td>
+                                            <select class="form-control question-ability">
+                                                <option value="">请选择考察能力</option>
+                                                <option value="记忆">记忆</option>
+                                                <option value="理解">理解</option>
+                                                <option value="应用">应用</option>
+                                                <option value="分析">分析</option>
+                                                <option value="综合">综合</option>
+                                                <option value="评价">评价</option>
+                                            </select>
+                                        </td>
+                                        <td><button type="button" class="btn btn-danger btn-sm remove-question">删除</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="table-actions">
+                                <button type="button" id="add-question" class="btn btn-secondary">添加题目</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 学生作答数据 -->
+                    <div class="form-section">
+                        <h4>学生作答数据</h4>
+                        <p class="section-hint">可选择填写，用于更精准的分析</p>
+                        
+                        <div class="table-container">
+                            <table id="students-table" class="students-table">
+                                <thead>
+                                    <tr>
+                                        <th>学生姓名</th>
+                                        <th>总分</th>
+                                        <th>作答详情</th>
+                                        <th>知识点掌握情况</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="students-body">
+                                    <tr class="student-row">
+                                        <td><input type="text" class="form-control student-name" placeholder="如：张三"></td>
+                                        <td><input type="number" class="form-control student-total-score" placeholder="如：85" min="0"></td>
+                                        <td><textarea class="form-control student-answers" placeholder="如：1:对,2:错,3:3分" rows="1"></textarea></td>
+                                        <td><input type="text" class="form-control student-knowledge" placeholder="如：一元一次方程:80%,几何图形:60%"></td>
+                                        <td><button type="button" id="remove-student" class="btn btn-danger btn-sm remove-student">删除</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="table-actions">
+                                <button type="button" id="add-student" class="btn btn-secondary">添加学生</button>
+                                <input type="file" id="import-data" accept=".csv" class="btn btn-secondary" style="margin-left: 10px;">
+                                <label for="import-data" class="btn btn-secondary" style="margin-left: 10px;">导入CSV数据</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 试卷上传 -->
+                <div class="form-section">
+                    <h3>试卷上传（可选）</h3>
+                    <div class="form-group">
+                        <label for="paper-upload">上传试卷图片或PDF：</label>
+                        <div class="upload-area">
+                            <input type="file" id="paper-upload" class="form-control" accept="image/*,.pdf" multiple>
+                            <div class="upload-hint">支持JPG、PNG、PDF格式，单文件不超过10MB</div>
+                            <div class="upload-preview" id="upload-preview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 错题列表 -->
+                <div class="form-section">
+                    <h3>错题详情 <span class="required">*</span></h3>
+                    <p class="section-hint">请填写至少一道错题信息，这是生成分析报告的核心数据</p>
+                    <div class="mistake-help">
+                        <h4>📌 错题填写示例</h4>
+                        <table class="example-table">
+                            <thead>
+                                <tr>
+                                    <th>科目</th>
+                                    <th>题目类型</th>
+                                    <th>知识点</th>
+                                    <th>错误原因</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>数学</td>
+                                    <td>选择题</td>
+                                    <td>三角形内角和</td>
+                                    <td>概念理解错误</td>
+                                </tr>
+                                <tr>
+                                    <td>英语</td>
+                                    <td>填空题</td>
+                                    <td>动词时态</td>
+                                    <td>语法规则混淆</td>
+                                </tr>
+                                <tr>
+                                    <td>语文</td>
+                                    <td>阅读理解</td>
+                                    <td>主旨概括</td>
+                                    <td>文章理解偏差</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="mistakes-container">
+                        <div class="mistake-item">
+                            <div class="mistake-header">
+                                <h4>错题 1</h4>
+                                <button type="button" class="btn btn-danger btn-sm remove-mistake" onclick="removeMistakeItem(this)">删除</button>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label>科目 <span class="required">*</span>：</label>
+                                    <input type="text" class="form-control required" placeholder="如：数学" name="subject">
+                                    <div class="error-message">请输入科目</div>
+                                </div>
+                                <div class="form-group half">
+                                    <label>题目类型 <span class="required">*</span>：</label>
+                                    <input type="text" class="form-control required" name="questionType" placeholder="如：选择题、填空题、计算题">
+                                    <div class="error-message">请输入题目类型</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group full">
+                                    <label>知识点 <span class="required">*</span>：</label>
+                                    <input type="text" class="form-control required" placeholder="如：函数单调性" name="knowledgePoint">
+                                    <div class="error-message">请输入知识点</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label>错误原因 <span class="required">*</span>：</label>
+                                    <select class="form-control required" name="errorReason">
+                                        <option value="">请选择错误原因</option>
+                                        <option value="概念不清">概念不清</option>
+                                        <option value="运算不熟">运算不熟</option>
+                                        <option value="审题偏差">审题偏差</option>
+                                        <option value="推理断裂">推理断裂</option>
+                                        <option value="表达不规范">表达不规范</option>
+                                        <option value="策略不当">策略不当</option>
+                                        <option value="时间管理">时间管理</option>
+                                        <option value="粗心大意">粗心大意</option>
+                                        <option value="其他">其他</option>
+                                    </select>
+                                    <div class="error-message">请选择错误原因</div>
+                                </div>
+                                <div class="form-group half">
+                                    <label>难度级别：</label>
+                                    <select class="form-control" name="difficulty">
+                                        <option value="">请选择难度级别</option>
+                                        <option value="简单">简单</option>
+                                        <option value="中等">中等</option>
+                                        <option value="困难">困难</option>
+                                        <option value="压轴题">压轴题</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group full">
+                                    <label>备注（可选）：</label>
+                                    <textarea class="form-control" name="remark" rows="2" placeholder="请输入备注信息"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="add-mistake" class="btn btn-secondary">添加错题</button>
+                    </div>
+                </div>
+
+                <!-- 提交按钮 -->
+                <div class="form-actions submit-section">
+                    <button type="button" id="submit-btn" class="btn btn-primary">生成分析报告</button>
+                </div>
+            </section>
+
+            <!-- 分析结果展示 -->
+            <section id="result-section" class="section">
+                <h2>分析报告</h2>
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>正在生成专业分析报告，请稍候...</p>
+                </div>
+                <div id="analysis-result" class="analysis-result"></div>
+                <button type="button" id="back-btn" class="btn btn-secondary">返回重新输入</button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 学生成绩错题分析系统 - 专业的教育分析工具</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

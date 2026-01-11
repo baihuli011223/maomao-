@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .test-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        .info {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>API调用测试</h1>
+        <button class="btn" onclick="runTest()">开始测试</button>
+        <div id="test-result" class="test-result"></div>
+    </div>
+
+    <!-- 引入API相关脚本 -->
+    <script src="api.js"></script>
+    
+    <script>
+        // 测试API调用功能
+        function log(message, type = 'info') {
+            const resultDiv = document.getElementById('test-result');
+            const timestamp = new Date().toLocaleTimeString();
+            const logLine = `<span class="${type}">[${timestamp}] ${message}</span><br>`;
+            resultDiv.innerHTML += logLine;
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+
+        // 准备测试数据
+        const testData = {
+            userType: 'parent',
+            grade: 'grade7',
+            textbookVersion: '人教版',
+            subject: '数学',
+            examInfo: {
+                type: '期中考试',
+                date: '2024-04-15',
+                scoreRange: '80-90',
+                totalScore: '120'
+            },
+            mistakes: [
+                {
+                    subject: '数学',
+                    questionType: '选择题',
+                    knowledgePoint: '一元一次方程',
+                    errorReason: '计算错误',
+                    difficulty: '中等',
+                    remark: '解方程时符号出错'
+                },
+                {
+                    subject: '数学',
+                    questionType: '填空题',
+                    knowledgePoint: '几何图形',
+                    errorReason: '概念不清',
+                    difficulty: '困难',
+                    remark: '对平行线性质理解有误'
+                },
+                {
+                    subject: '数学',
+                    questionType: '解答题',
+                    knowledgePoint: '应用题',
+                    errorReason: '审题偏差',
+                    difficulty: '中等',
+                    remark: '误解了题目中的数量关系'
+                }
+            ]
+        };
+
+        // 运行测试
+        async function runTest() {
+            const resultDiv = document.getElementById('test-result');
+            resultDiv.innerHTML = '';
+            
+            log('开始测试API调用...');
+            
+            try {
+                log('测试数据准备完毕，开始调用API...');
+                
+                // 调用API
+                const result = await window.callAnalyzeAPI(
+                    testData.userType,
+                    testData.grade,
+                    testData.mistakes,
+                    testData.examInfo,
+                    testData.textbookVersion,
+                    testData.subject
+                );
+                
+                log('API调用成功，结果如下：', 'success');
+                log('成功状态: ' + result.success, 'success');
+                log('报告版本: ' + result.data.reportVersion);
+                log('年级: ' + result.data.grade);
+                log('教材版本: ' + result.data.textbookVersion);
+                log('主要科目: ' + result.data.subject);
+                log('错题总数: ' + result.data.totalMistakes);
+                
+                // 检查是否返回了专业分析和大白话解读
+                if (result.data.professionalAnalysis) {
+                    log('✓ 包含专业分析报告', 'success');
+                }
+                
+                if (result.data.plainLanguageAnalysis) {
+                    log('✓ 包含大白话解读', 'success');
+                }
+                
+                log('\n测试完成！', 'success');
+                
+                // 输出部分专业分析内容
+                if (result.data.professionalAnalysis) {
+                    log('\n专业分析报告（部分）：');
+                    log(result.data.professionalAnalysis.substring(0, 500) + '...');
+                }
+                
+                // 输出部分大白话解读内容
+                if (result.data.plainLanguageAnalysis) {
+                    log('\n大白话解读（部分）：');
+                    log(result.data.plainLanguageAnalysis.substring(0, 500) + '...');
+                }
+                
+            } catch (error) {
+                log('API测试失败: ' + error.message, 'error');
+                log('错误详情: ' + JSON.stringify(error, null, 2), 'error');
+            }
+        }
+        
+        // 页面加载完成后自动运行测试
+        window.addEventListener('load', function() {
+            log('页面加载完成，点击按钮开始测试或等待3秒后自动测试...');
+            setTimeout(runTest, 3000);
+        });
+    </script>
+</body>
+</html>
